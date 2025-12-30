@@ -1,1 +1,4 @@
 .venv/
+# Ignora file dati grandi
+data/*.tar.gz
+
