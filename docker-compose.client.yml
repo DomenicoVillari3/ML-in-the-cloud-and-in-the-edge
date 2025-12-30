@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  client1:
+    image: fl-project:latest
+    container_name: fl-client-1
+    environment:
+      - ROLE=client
+      - CLIENT_ID=1
+      - SERVER_ADDRESS=192.168.128.238:8080
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+    volumes:
+      - ./logs/clients/client1:/logs
+    restart: unless-stopped
+
+  client2:
+    image: fl-project:latest
+    container_name: fl-client-2
+    environment:
+      - ROLE=client
+      - CLIENT_ID=2
+      - SERVER_ADDRESS=192.168.128.238:8080
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+    volumes:
+      - ./logs/clients/client2:/logs
+#    restart: unless-stopped

@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  fl-server:
+    image: fl-project:latest
+    container_name: fl-server
+    environment:
+      - ROLE=server
+      - FL_PORT=8080
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 8G
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs/server:/logs
+#    restart: unless-stopped
